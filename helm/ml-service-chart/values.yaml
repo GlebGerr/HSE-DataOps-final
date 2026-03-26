@@ -1,0 +1,27 @@
+replicaCount: 1
+
+image:
+  repository: ml-service-ml-service
+  tag: "latest"
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ml.local
+  path: /
+  pathType: Prefix
+
+resources:
+  enabled: true
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "300m"
+    memory: "256Mi"
